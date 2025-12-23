@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Swami Samarth Clinic</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="clinic-header">
+  <img src="logo.png" class="clinic-logo">
+  <h1>Shree Swami Samarth Clinic</h1>
+</div>
+
+    <p class="subtitle">Patient Appointment Management System</p>
+<div class="counter-box">
+  <span id="totalCount">Total Appointments: 0</span>
+  <span id="todayCount">Today's Appointments: 0</span>
+</div>
+
+
+    <div class="form-box">
+      <input type="text" id="patientName" placeholder="Patient Name">
+      <input type="text" id="doctorName" value="Dr. Chetan Deore" readonly>
+      <input type="date" id="date">
+      <input type="time" id="time">
+
+      <select id="status">
+        <option value="Scheduled">Scheduled</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+
+      <button onclick="addAppointment()">Add Appointment</button>
+    </div>
+
+
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search by patient name"
+      onkeyup="renderAppointments()"
+    >
+
+    <div class="filters">
+      <button onclick="setFilter('all')">All</button>
+      <button onclick="setFilter('Scheduled')">Scheduled</button>
+      <button onclick="setFilter('Completed')">Completed</button>
+      <button onclick="setFilter('Cancelled')">Cancelled</button>
+    </div>
+    <div class="report-bar">
+  <input type="date" id="reportDate">
+  <button onclick="generateReport()">Generate Daily Report</button>
+  <button onclick="openCalendar()">Open Calendar View</button>
+</div>
+
+<div id="calendarView" class="calendar-view"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="appointmentList"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

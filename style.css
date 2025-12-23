@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.sparkle-lines {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.sparkle-lines span {
+  position: absolute;
+  top: -120px;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(56,189,248,0.9),
+    rgba(255,255,255,0)
+  );
+  animation: fall 6s linear infinite;
+  opacity: 0.8;
+}
+
+.sparkle-lines span:nth-child(1)  { left: 5%;  animation-duration: 5s; }
+.sparkle-lines span:nth-child(2)  { left: 15%; animation-duration: 7s; }
+.sparkle-lines span:nth-child(3)  { left: 25%; animation-duration: 6s; }
+.sparkle-lines span:nth-child(4)  { left: 35%; animation-duration: 8s; }
+.sparkle-lines span:nth-child(5)  { left: 45%; animation-duration: 5.5s; }
+.sparkle-lines span:nth-child(6)  { left: 55%; animation-duration: 7.5s; }
+.sparkle-lines span:nth-child(7)  { left: 65%; animation-duration: 6.2s; }
+.sparkle-lines span:nth-child(8)  { left: 75%; animation-duration: 8.2s; }
+.sparkle-lines span:nth-child(9)  { left: 85%; animation-duration: 5.8s; }
+.sparkle-lines span:nth-child(10) { left: 95%; animation-duration: 7.8s; }
+
+@keyframes fall {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.app-container {
+  width: 95%;
+  max-width: 900px;
+  background: rgba(2, 6, 23, 0.9);
+  padding: 25px;
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 40px rgba(56,189,248,0.15);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.form-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.form-box input,
+.form-box select {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.form-box input[readonly] {
+  background: #1e293b;
+  color: #cbd5f5;
+}
+
+.form-box button {
+  grid-column: span 2;
+  padding: 10px;
+  border: none;
+  background: #38bdf8;
+  color: #020617;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.form-box button:hover {
+  background: #0ea5e9;
+}
+
+.search-box {
+  width: 100%;
+  margin: 15px 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.filters button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #334155;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  background: #38bdf8;
+  color: #020617;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+}
+
+th {
+  color: #38bdf8;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin: 0 5px;
+  font-size: 14px;
+}
+
+.edit {
+  color: #22c55e;
+}
+
+.delete {
+  color: #ef4444;
+}
+
+ (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters button {
+    margin: 4px 0;
+  }
+}
+.counter-box {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+.report-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.report-bar input, .report-bar button {
+  padding: 7px;
+  border-radius: 6px;
+  border: none;
+}
+
+.report-bar button {
+  background: #38bdf8;
+  color: #020617;
+  cursor: pointer;
+}
+
+.calendar-view {
+  margin-top: 20px;
+  padding: 15px;
+  background: #020617;
+  border-radius: 10px;
+  display: none;
+}
+
+.calendar-day {
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+.clinic-header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.clinic-logo {
+  width: 80px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 8px rgba(56,189,248,0.4));
+}
